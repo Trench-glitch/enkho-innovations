@@ -23,6 +23,11 @@
   --dur-drawer: 320ms;
 }
 
+/* The `hidden` attribute must always win over display utilities like `flex` / `grid` */
+[hidden] {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {
