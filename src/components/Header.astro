@@ -1,0 +1,99 @@
+---
+---
+<header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 pt-4 pointer-events-none">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-5 py-2.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-800/80 shadow-[0_12px_40px_rgba(2,8,23,0.65)] pointer-events-auto">
+    <!-- Brand Identity -->
+    <a
+      href="#top"
+      class="enkho-pressable flex items-center gap-3 min-h-11 pr-2 rounded-full focus-visible:outline-2 focus-visible:outline-cyan-400"
+      aria-label="ENKHO Innovations Home"
+    >
+      <img
+        src="/assets/brand/enkho-mark.svg"
+        alt=""
+        width="34"
+        height="34"
+        class="w-8.5 h-8.5 shrink-0"
+      />
+      <div class="leading-none">
+        <span class="block text-sm font-bold tracking-[0.22em] text-slate-100">ENKHO</span>
+        <span class="block text-[10px] font-medium tracking-[0.16em] text-cyan-400/90 lowercase mt-0.5">
+          innovations
+        </span>
+      </div>
+    </a>
+
+    <!-- Swiss Editorial Navigation -->
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+      <a
+        href="#systems"
+        class="enkho-pressable px-3.5 py-2 rounded-full text-xs font-medium tracking-wider uppercase text-slate-300 hover:text-white hover:bg-slate-800/60"
+      >
+        Systems
+      </a>
+      <a
+        href="#architecture"
+        class="enkho-pressable px-3.5 py-2 rounded-full text-xs font-medium tracking-wider uppercase text-slate-300 hover:text-white hover:bg-slate-800/60"
+      >
+        Architecture
+      </a>
+      <a
+        href="#telemetry"
+        class="enkho-pressable px-3.5 py-2 rounded-full text-xs font-medium tracking-wider uppercase text-slate-300 hover:text-white hover:bg-slate-800/60"
+      >
+        Telemetry
+      </a>
+      <a
+        href="#genesis"
+        class="enkho-pressable px-3.5 py-2 rounded-full text-xs font-medium tracking-wider uppercase text-slate-300 hover:text-white hover:bg-slate-800/60"
+      >
+        Genesis
+      </a>
+    </nav>
+
+    <!-- Actions: Instant Cmd+K + Spatial Audio Toggle -->
+    <div class="flex items-center gap-2">
+      <div class="relative" data-tooltip>
+        <button
+          id="open-cmd-btn"
+          type="button"
+          class="enkho-pressable js-tactile-btn min-h-11 px-3.5 rounded-full bg-slate-900/90 border border-slate-700/70 hover:border-cyan-400/50 text-xs font-mono text-slate-300 flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+          aria-label="Open Command Palette"
+        >
+          <span class="hidden sm:inline text-slate-400">INDEX</span>
+          <kbd class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
+            ⌘K
+          </kbd>
+        </button>
+        <div
+          role="tooltip"
+          class="enkho-tooltip whitespace-nowrap px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-200 shadow-lg"
+        >
+          Instant jump (0ms keyboard)
+        </div>
+      </div>
+
+      <div class="relative" data-tooltip>
+        <button
+          id="sound-toggle-btn"
+          type="button"
+          aria-pressed="false"
+          class="enkho-pressable js-magnetic min-h-11 px-3.5 rounded-full bg-sky-950/60 border border-cyan-500/30 hover:border-cyan-400/70 text-[11px] font-mono tracking-wider text-cyan-200 flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+        >
+          <span
+            id="sound-toggle-dot"
+            data-active="false"
+            class="w-2 h-2 rounded-full bg-slate-500 data-[active=true]:bg-cyan-400 data-[active=true]:shadow-[0_0_10px_#00f0ff] transition-colors"
+          ></span>
+          <span id="sound-toggle-label" class="enkho-blur-swap">SOUND OFF</span>
+        </button>
+        <div
+          role="tooltip"
+          class="enkho-tooltip whitespace-nowrap px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-200 shadow-lg"
+        >
+          Reactive Web Audio synth
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

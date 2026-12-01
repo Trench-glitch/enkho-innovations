@@ -1,0 +1,130 @@
+---
+---
+<div class="js-reveal rounded-2xl bg-slate-950/80 backdrop-blur-md border border-slate-800/85 overflow-hidden shadow-2xl">
+  <!-- Registry Header Bar (Hardened against long unbreakable cluster names & dynamic counts) -->
+  <div class="p-5 sm:p-6 border-b border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="min-w-0 flex-1 space-y-1">
+      <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-2.5 py-0.5 shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Live Fabric
+        </span>
+        <span
+          id="telemetry-cluster-count"
+          class="font-mono text-xs text-cyan-300 tabular-nums shrink-0"
+        >
+          12 active clusters
+        </span>
+      </div>
+      <h3
+        id="telemetry-cluster-title"
+        class="text-lg sm:text-xl font-semibold text-slate-100 leading-snug [overflow-wrap:anywhere] line-clamp-2"
+      >
+        ENKHO Global Synaptic Mesh — Primary
+      </h3>
+    </div>
+
+    <!-- Summary Telemetry Counters (tabular-nums, never truncated) -->
+    <div class="flex items-center gap-6 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-800/70">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Provisioned</div>
+        <div id="telemetry-node-count" class="text-sm font-mono font-semibold text-slate-100 tabular-nums mt-0.5">
+          4 telemetry nodes
+        </div>
+      </div>
+      <div class="w-px h-8 bg-slate-800" aria-hidden="true"></div>
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Mesh SLA</div>
+        <div id="telemetry-uptime-val" class="text-sm font-mono font-semibold text-cyan-300 tabular-nums mt-0.5">
+          99.99%
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State (0 items) -->
+  <div
+    id="telemetry-empty-state"
+    hidden
+    class="px-6 py-16 text-center space-y-3"
+  >
+    <div class="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 mx-auto flex items-center justify-center font-mono text-cyan-400">
+      ∅
+    </div>
+    <h4 class="text-base font-medium text-slate-200">Zero telemetry nodes active in this cell</h4>
+    <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+      No autonomous operators or edge inference enclaves are currently streaming to this workspace partition.
+    </p>
+  </div>
+
+  <!-- Scrollable / Virtualized Viewport (Handles 1 to 1,284+ rows at 60/120fps with fade affordance) -->
+  <div
+    id="telemetry-scroll-viewport"
+    class="relative max-h-[460px] overflow-y-auto overscroll-contain divide-y divide-slate-800/60"
+    tabindex="0"
+    aria-label="Autonomous operator and telemetry node registry"
+  >
+    <div id="telemetry-virtual-spacer" class="relative w-full">
+      <div id="telemetry-rows-host" class="w-full"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DEV-ONLY Break-UI Dataset Switcher (Neutral chrome, fixed bottom-center, instant 0ms switch) -->
+<aside
+  id="break-ui-dev-toggle"
+  hidden
+  aria-label="Developer dataset stress-test switcher"
+  class="fixed bottom-4 left-1/2 -translate-x-1/2 z-70 max-w-[calc(100vw-1.5rem)] overflow-x-auto rounded-full bg-neutral-900/95 border border-neutral-700 p-1 shadow-xl font-sans"
+>
+  <div class="flex items-center gap-0.5 text-xs whitespace-nowrap">
+    <span class="px-2.5 py-1 text-[11px] font-medium text-neutral-400 select-none">
+      Dataset:
+    </span>
+    <button
+      type="button"
+      data-fixture-mode="demo"
+      data-active="true"
+      aria-pressed="true"
+      class="px-3 py-1.5 rounded-full font-medium text-neutral-300 data-[active=true]:bg-white data-[active=true]:text-neutral-950 cursor-pointer"
+    >
+      Demo data
+    </button>
+    <button
+      type="button"
+      data-fixture-mode="worst"
+      data-active="false"
+      aria-pressed="false"
+      class="px-3 py-1.5 rounded-full font-medium text-neutral-300 data-[active=true]:bg-white data-[active=true]:text-neutral-950 cursor-pointer"
+    >
+      Worst case
+    </button>
+    <button
+      type="button"
+      data-fixture-mode="empty"
+      data-active="false"
+      aria-pressed="false"
+      class="px-3 py-1.5 rounded-full font-medium text-neutral-300 data-[active=true]:bg-white data-[active=true]:text-neutral-950 cursor-pointer"
+    >
+      Empty
+    </button>
+    <button
+      type="button"
+      data-fixture-mode="one"
+      data-active="false"
+      aria-pressed="false"
+      class="px-3 py-1.5 rounded-full font-medium text-neutral-300 data-[active=true]:bg-white data-[active=true]:text-neutral-950 cursor-pointer"
+    >
+      One
+    </button>
+    <button
+      type="button"
+      data-fixture-mode="huge"
+      data-active="false"
+      aria-pressed="false"
+      class="px-3 py-1.5 rounded-full font-medium text-neutral-300 data-[active=true]:bg-white data-[active=true]:text-neutral-950 cursor-pointer"
+    >
+      1,000 rows
+    </button>
+  </div>
+</aside>

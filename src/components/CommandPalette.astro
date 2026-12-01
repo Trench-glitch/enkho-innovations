@@ -1,0 +1,72 @@
+---
+---
+<!-- Instant Command Palette (Zero open/close animation per Emil Kowalski 100+/day rule!) -->
+<div
+  id="enkho-cmd-palette"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="ENKHO Quick Command Index"
+  class="fixed inset-0 z-80 flex items-start justify-center pt-[14vh] px-4"
+>
+  <div id="close-cmd-backdrop" class="fixed inset-0 bg-slate-950/70"></div>
+
+  <div class="relative z-10 w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/90 shadow-2xl overflow-hidden">
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800">
+      <span class="font-mono text-xs text-cyan-400 shrink-0">⌘</span>
+      <input
+        id="enkho-cmd-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Jump to system, architecture spec, or toggle audio…"
+        class="w-full bg-transparent text-base sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
+      />
+      <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 shrink-0">
+        ESC
+      </kbd>
+    </div>
+
+    <div class="p-2 max-h-72 overflow-y-auto space-y-1">
+      <button
+        type="button"
+        data-cmd-action="case:neural-telemetry"
+        class="w-full min-h-11 px-3 py-2 rounded-lg text-left text-sm text-slate-200 hover:bg-slate-800 flex items-center justify-between gap-2 cursor-pointer"
+      >
+        <span>SYS // 01 — Neural Telemetry Fabric</span>
+        <span class="font-mono text-xs text-cyan-400 shrink-0">3D Spec</span>
+      </button>
+      <button
+        type="button"
+        data-cmd-action="case:synaptic-core"
+        class="w-full min-h-11 px-3 py-2 rounded-lg text-left text-sm text-slate-200 hover:bg-slate-800 flex items-center justify-between gap-2 cursor-pointer"
+      >
+        <span>SYS // 02 — Synaptic Core Engine</span>
+        <span class="font-mono text-xs text-cyan-400 shrink-0">3D Spec</span>
+      </button>
+      <button
+        type="button"
+        data-cmd-action="case:genesis-protocol"
+        class="w-full min-h-11 px-3 py-2 rounded-lg text-left text-sm text-slate-200 hover:bg-slate-800 flex items-center justify-between gap-2 cursor-pointer"
+      >
+        <span>SYS // 03 — Autonomous Genesis Protocol</span>
+        <span class="font-mono text-xs text-cyan-400 shrink-0">3D Spec</span>
+      </button>
+      <button
+        type="button"
+        data-cmd-action="scroll:telemetry"
+        class="w-full min-h-11 px-3 py-2 rounded-lg text-left text-sm text-slate-200 hover:bg-slate-800 flex items-center justify-between gap-2 cursor-pointer"
+      >
+        <span>Live Autonomous Telemetry Registry</span>
+        <span class="font-mono text-xs text-slate-400 shrink-0">Section</span>
+      </button>
+      <button
+        type="button"
+        data-cmd-action="toggle-sound"
+        class="w-full min-h-11 px-3 py-2 rounded-lg text-left text-sm text-slate-200 hover:bg-slate-800 flex items-center justify-between gap-2 cursor-pointer"
+      >
+        <span>Toggle Spatial Web Audio Synth</span>
+        <span class="font-mono text-xs text-slate-400 shrink-0">Audio</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,383 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import CrosshairGrid from '../components/CrosshairGrid.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TelemetryRegistry from '../components/TelemetryRegistry.astro';
+import CaseStudyDrawer from '../components/CaseStudyDrawer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+---
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#030711" />
+    <title>ENKHO Innovations — Automating Today. Innovating Tomorrow.</title>
+    <meta
+      name="description"
+      content="ENKHO Innovations blends autonomous AI engineering, real-time neural telemetry, and interactive 3D WebGL storytelling."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/enkho-mark.svg" />
+  </head>
+  <body id="top" class="selection:bg-cyan-400/25 selection:text-cyan-100">
+    <!-- Tactile Preloader & Offscreen Shader Warm-Up Pass -->
+    <div id="enkho-preloader" aria-live="polite">
+      <div class="w-64 space-y-4 text-center px-4">
+        <img
+          src="/assets/brand/enkho-mark.svg"
+          alt="ENKHO Innovations"
+          width="52"
+          height="52"
+          class="w-13 h-13 mx-auto"
+        />
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-slate-400">
+            <span>SHADER WARM-UP</span>
+            <span class="tabular-nums text-cyan-300"><span id="enkho-preloader-pct">000</span>%</span>
+          </div>
+          <div class="h-0.5 w-full bg-slate-800 rounded-full overflow-hidden">
+            <div
+              id="enkho-preloader-bar"
+              class="h-full w-full bg-cyan-400 origin-left"
+              style="transform: scaleX(0);"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Editorial Crosshair Follower (Fine pointer only) -->
+    <div id="enkho-cursor" aria-hidden="true">
+      <div id="enkho-cursor-ring"></div>
+    </div>
+
+    <!-- Full-Viewport Interactive WebGL2 Canvas -->
+    <canvas id="enkho-webgl-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Minimalist Navigation -->
+    <Header />
+
+    <!-- Main Semantic Editorial Layer -->
+    <main class="relative z-10">
+      <!-- HERO SECTION -->
+      <section class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-32 sm:pt-40 pb-20 sm:pb-28 min-h-[92dvh] flex flex-col justify-between">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
+          <!-- Editorial Typography Column -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="enkho-stagger-item enkho-stagger-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-950/60 border border-cyan-400/30 font-mono text-[11px] tracking-[0.18em] uppercase text-cyan-300">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#00f0ff]"></span>
+              <span>ENKHO INNOVATIONS // NEURAL ARCHITECTURE</span>
+            </div>
+
+            <h1 class="enkho-stagger-item enkho-stagger-2 text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.04]">
+              Automating Today.
+              <span class="block bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 bg-clip-text text-transparent mt-1">
+                Innovating Tomorrow.
+              </span>
+            </h1>
+
+            <p class="enkho-stagger-item enkho-stagger-3 text-base sm:text-lg text-slate-300/90 max-w-xl leading-relaxed">
+              We engineer self-optimizing autonomous systems, holographic telemetry fabrics, and real-time synaptic workflows—proving mastery through tactile, deterministic execution.
+            </p>
+
+            <div class="enkho-stagger-item enkho-stagger-4 flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#systems"
+                class="enkho-pressable js-tactile-btn js-magnetic min-h-12 px-6 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm tracking-wide inline-flex items-center gap-2.5 shadow-[0_0_32px_rgba(0,240,255,0.32)]"
+              >
+                <span>Explore Flagship Systems</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+
+              <button
+                type="button"
+                data-case-slug="genesis-protocol"
+                class="enkho-pressable js-tactile-btn min-h-12 px-6 rounded-full bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700 hover:border-cyan-400/50 text-slate-100 font-medium text-sm inline-flex items-center gap-2.5 cursor-pointer"
+              >
+                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                <span>Launch Genesis Reel</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Genesis Motion Showcase Card anchored over the 3D Sculpture -->
+          <div class="lg:col-span-5">
+            <div class="enkho-stagger-item enkho-stagger-4 rounded-2xl bg-slate-950/70 backdrop-blur-md border border-cyan-500/25 p-3 shadow-[0_24px_70px_rgba(2,12,28,0.8)]">
+              <div class="relative rounded-xl overflow-hidden aspect-video bg-slate-950">
+                <video
+                  src="/assets/media/enkho-hero-genesis.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  class="w-full h-full object-cover"
+                ></video>
+                <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-xl"></div>
+                <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/80 backdrop-blur-sm text-[11px] font-mono text-slate-300">
+                  <span class="text-cyan-300">GENESIS // CORE REEL</span>
+                  <span class="tabular-nums">60 FPS · WEBGL2</span>
+                </div>
+              </div>
+              <div class="px-2 pt-3 pb-1 flex items-center justify-between gap-3 text-xs text-slate-400 font-mono">
+                <span class="truncate">Move pointer to deform soft-body synaptic field</span>
+                <span class="text-cyan-400 shrink-0">VERLET + FBO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Editorial HUD Rail -->
+        <div class="pt-12 mt-8 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono tracking-widest uppercase text-slate-400">
+          <div class="flex items-center gap-6">
+            <span>LATENCY <strong class="text-slate-200 tabular-nums">0.42ms</strong></span>
+            <span class="hidden sm:inline">SHADER PIPELINE <strong class="text-cyan-400">PRE-WARMED</strong></span>
+            <span class="hidden md:inline">WORKER <strong class="text-slate-200">OFF-THREAD MESH</strong></span>
+          </div>
+          <div class="tabular-nums">
+            SCROLL DEPTH <span id="hud-scroll-pct" class="text-cyan-300 font-semibold">000</span>%
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 // FLAGSHIP SYSTEMS (DOM-Synced WebGL Planes) -->
+      <CrosshairGrid id="systems" sectionCode="01" sectionLabel="Flagship Autonomous Systems">
+        <div class="max-w-3xl mb-12 space-y-3">
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            Engineered to think at wire speed.
+          </h2>
+          <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed">
+            Each showcase card synchronizes directly with our WebGL2 vertex-distortion layer—reacting to scroll velocity and pointer momentum while maintaining full keyboard and screen-reader accessibility.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <ProjectCard
+            slug="neural-telemetry"
+            indexCode="SYS // 01"
+            title="Neural Telemetry Fabric"
+            subtitle="Holographic Fleet Observability & Circuit Routing"
+            description="Spatial observability matrix correlating distributed GPU inference telemetry, live anomaly vectors, and self-healing circuit breakers across global edge clusters."
+            videoSrc="/assets/media/enkho-neural-telemetry.mp4"
+            metricLabel="p99"
+            metricValue="0.42 ms"
+            tags={['WebGL2 / WebGPU', 'Zero-Copy Stream', '128 Edge Nodes']}
+            featured={true}
+          />
+
+          <ProjectCard
+            slug="synaptic-core"
+            indexCode="SYS // 02"
+            title="Synaptic Core Engine"
+            subtitle="Multi-Agent Cognitive Reasoning Graph"
+            description="Deterministic orchestration kernel uniting hierarchical vector memory, hardware-isolated tool sandboxes, and real-time confidence calibration."
+            videoSrc="/assets/media/enkho-synaptic-core.mp4"
+            metricLabel="SLA"
+            metricValue="99.994%"
+            tags={['Graph Memory', 'Enclave Verified', 'Sub-12ms']}
+          />
+
+          <ProjectCard
+            slug="genesis-protocol"
+            indexCode="SYS // 03"
+            title="Autonomous Genesis Protocol"
+            subtitle="Self-Optimizing Enterprise Workflow Compiler"
+            description="Compiles declarative operational goals into resilient, self-tuning execution DAGs with formal schema invariants and instant zero-downtime rollback."
+            videoSrc="/assets/media/enkho-hero-genesis.mp4"
+            metricLabel="Impact"
+            metricValue="420x ROI"
+            tags={['Intent-to-DAG', 'Closed-Loop', 'Hot-Swap']}
+          />
+        </div>
+      </CrosshairGrid>
+
+      <!-- 02 // ARCHITECTURE PILLARS (Duplicated Clip-Path Tabs for Seamless Color Transitions) -->
+      <CrosshairGrid id="architecture" sectionCode="02" sectionLabel="Tactile Engineering & Architecture">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Zero hard cuts. Pure physical continuity.
+            </h2>
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed">
+              Built on critically damped spring physics, off-thread geometry workers, and seamless <code class="font-mono text-xs text-cyan-300">clip-path</code> state transitions so every interaction responds in under 16ms.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Emil Kowalski Duplicated Clip-Path Tab Bar -->
+            <div class="relative inline-grid grid-cols-3 p-1 rounded-full bg-slate-900/90 border border-slate-800 w-full sm:w-auto">
+              <!-- Base Inactive Layer -->
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-arch-tab="0"
+                class="enkho-pressable min-h-11 px-4 sm:px-5 rounded-full text-xs font-mono uppercase tracking-wider text-slate-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+              >
+                01 · Physics
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-arch-tab="1"
+                class="enkho-pressable min-h-11 px-4 sm:px-5 rounded-full text-xs font-mono uppercase tracking-wider text-slate-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+              >
+                02 · Pipeline
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-arch-tab="2"
+                class="enkho-pressable min-h-11 px-4 sm:px-5 rounded-full text-xs font-mono uppercase tracking-wider text-slate-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+              >
+                03 · Craft
+              </button>
+
+              <!-- Clipped Active Overlay Duplicate (Perfect zero-flicker color transition) -->
+              <div
+                id="arch-tabs-clip-layer"
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-1 grid grid-cols-3 bg-cyan-400 text-slate-950 rounded-full"
+                style="clip-path: inset(0 66.67% 0 0% round 9999px);"
+              >
+                <span class="flex items-center justify-center text-xs font-mono font-semibold uppercase tracking-wider">
+                  01 · Physics
+                </span>
+                <span class="flex items-center justify-center text-xs font-mono font-semibold uppercase tracking-wider">
+                  02 · Pipeline
+                </span>
+                <span class="flex items-center justify-center text-xs font-mono font-semibold uppercase tracking-wider">
+                  03 · Craft
+                </span>
+              </div>
+            </div>
+
+            <!-- Tab Panels -->
+            <div class="rounded-2xl bg-slate-950/75 backdrop-blur-md border border-slate-800 p-6 sm:p-8 min-h-[210px]">
+              <div data-arch-panel="0" class="space-y-4">
+                <div class="font-mono text-xs text-cyan-400 uppercase tracking-widest">
+                  Navier-Stokes FBO + Verlet Soft-Body Solver
+                </div>
+                <h3 class="text-xl font-semibold text-white">
+                  Velocity-Driven Mesh Deformation
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Pointer inertia advects a ping-pong offscreen fluid texture while 26 Fibonacci-distributed synaptic nodes respond with critically balanced spring recoil and scroll-velocity stretching.
+                </p>
+              </div>
+
+              <div data-arch-panel="1" hidden class="space-y-4">
+                <div class="font-mono text-xs text-cyan-400 uppercase tracking-widest">
+                  Off-Thread Worker Streaming + Adaptive DPR
+                </div>
+                <h3 class="text-xl font-semibold text-white">
+                  Sub-Second First Paint & Zero Shader Stutter
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  All GLSL materials pre-compile during warm-up while <code class="font-mono text-cyan-300">decoder.worker.ts</code> synthesizes high-poly sculptural buffers off the main thread and hot-swaps geometry seamlessly.
+                </p>
+              </div>
+
+              <div data-arch-panel="2" hidden class="space-y-4">
+                <div class="font-mono text-xs text-cyan-400 uppercase tracking-widest">
+                  Design Engineering Precision
+                </div>
+                <h3 class="text-xl font-semibold text-white">
+                  Interruptible Motion & Accessible Fallbacks
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Every press scales to <code class="font-mono text-cyan-300">0.97</code> in 140ms, keyboard shortcuts execute in 0ms without synthetic lag, and <code class="font-mono text-cyan-300">prefers-reduced-motion</code> preserves comprehension while removing spatial motion.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </CrosshairGrid>
+
+      <!-- 03 // LIVE AUTONOMOUS TELEMETRY REGISTRY (Stress-tested & Virtualized) -->
+      <CrosshairGrid id="telemetry" sectionCode="03" sectionLabel="Live Autonomous Fleet Registry">
+        <div class="max-w-3xl mb-10 space-y-3">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Production-hardened operator & enclave telemetry.
+          </h2>
+          <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed">
+            Built for real-world enterprise data: grapheme-safe international identities, bidirectional text, locale-formatted tabular metrics, and windowed virtualization scaling past 1,000+ live nodes.
+          </p>
+        </div>
+
+        <TelemetryRegistry />
+      </CrosshairGrid>
+
+      <!-- 04 // GENESIS BRAND FOOTER -->
+      <CrosshairGrid id="genesis" sectionCode="04" sectionLabel="Initiate Autonomous Transformation">
+        <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-sky-950/35 to-slate-950 border border-cyan-500/25 p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+          <div class="space-y-5 max-w-2xl">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shrink-0 shadow-lg overflow-hidden">
+                <img
+                  src="/assets/brand/enkho-logo.jpg"
+                  alt="ENKHO Innovations official emblem"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <div class="font-mono text-xs tracking-[0.22em] uppercase text-cyan-400">
+                  ENKHO INNOVATIONS
+                </div>
+                <div class="text-sm text-slate-300 mt-0.5">
+                  Automating Today. Innovating Tomorrow.
+                </div>
+              </div>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+              Ready to deploy autonomous intelligence?
+            </h2>
+            <p class="text-slate-300/90 text-base leading-relaxed">
+              Partner with ENKHO Innovations to architect self-healing telemetry planes, multi-agent reasoning engines, and tactile digital experiences.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 shrink-0 w-full sm:w-auto">
+            <a
+              href="mailto:innovate@enkho.example.com?subject=ENKHO%20Autonomous%20Architecture%20Brief"
+              class="enkho-pressable js-tactile-btn js-magnetic min-h-12 px-7 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm inline-flex items-center justify-center gap-2.5 shadow-[0_0_32px_rgba(0,240,255,0.3)]"
+            >
+              <span>Schedule Architecture Brief</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button
+              type="button"
+              data-case-slug="neural-telemetry"
+              class="enkho-pressable js-tactile-btn min-h-12 px-7 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Inspect Live System Spec</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="mt-14 pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+          <span>© 2026 ENKHO INNOVATIONS. ALL SYSTEMS NOMINAL.</span>
+          <span>WEBGL2 · THREE.JS · SPRING SCROLL · ASTRO</span>
+        </footer>
+      </CrosshairGrid>
+    </main>
+
+    <!-- Overlays -->
+    <CaseStudyDrawer />
+    <CommandPalette />
+
+    <!-- Client Bootstrapper -->
+    <script>
+      import { App } from '../core/App';
+      import { BreakUIManager } from '../core/BreakUIManager';
+
+      window.addEventListener('DOMContentLoaded', () => {
+        new App();
+        new BreakUIManager();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+---
+interface Props {
+  slug: string;
+  indexCode: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  videoSrc: string;
+  metricLabel: string;
+  metricValue: string;
+  tags: string[];
+  featured?: boolean;
+}
+
+const {
+  slug,
+  indexCode,
+  title,
+  subtitle,
+  description,
+  videoSrc,
+  metricLabel,
+  metricValue,
+  tags,
+  featured = false,
+} = Astro.props;
+---
+<article
+  class={`js-project-card js-reveal enkho-card-hover group relative rounded-2xl bg-slate-950/75 backdrop-blur-md border border-slate-800/80 overflow-hidden flex flex-col justify-between ${
+    featured ? 'lg:col-span-2' : ''
+  }`}
+>
+  <!-- Media Plane synced with Three.js WorkGridScene -->
+  <div class={`js-webgl-plane js-clip-reveal relative w-full overflow-hidden bg-slate-950 ${featured ? 'aspect-[16/8.5]' : 'aspect-[16/10]'}`}>
+    <video
+      src={videoSrc}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      class="w-full h-full object-cover"
+    ></video>
+
+    <!-- Subtle editorial vignette & live metric pill -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+
+    <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+      <span class="font-mono text-[11px] tracking-widest uppercase px-2.5 py-1 rounded-full bg-slate-950/80 border border-slate-700/70 text-cyan-300 shrink-0">
+        {indexCode}
+      </span>
+      <span class="font-mono text-[11px] tabular-nums px-2.5 py-1 rounded-full bg-slate-950/85 border border-cyan-500/30 text-slate-200 shrink-0">
+        {metricLabel}: <strong class="text-cyan-300 font-semibold">{metricValue}</strong>
+      </span>
+    </div>
+  </div>
+
+  <!-- Accessible Editorial Content -->
+  <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+    <div class="space-y-2.5 min-w-0">
+      <p class="font-mono text-xs tracking-wider uppercase text-cyan-400/90 truncate">
+        {subtitle}
+      </p>
+      <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-50 leading-snug break-words">
+        {title}
+      </h3>
+      <p class="text-sm text-slate-300/90 leading-relaxed line-clamp-3">
+        {description}
+      </p>
+    </div>
+
+    <div class="pt-4 border-t border-slate-800/75 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+        {tags.map((tag) => (
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 shrink-0">
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        data-case-slug={slug}
+        class="enkho-pressable js-tactile-btn js-magnetic min-h-11 px-4 rounded-full bg-cyan-400/12 hover:bg-cyan-400/20 border border-cyan-400/40 text-xs font-mono tracking-wider uppercase text-cyan-200 flex items-center gap-2 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+      >
+        <span>Inspect 3D Spec</span>
+        <span aria-hidden="true" class="text-cyan-400">↗</span>
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+:root {
+  /* ENKHO Brand & Lusion Editorial Palette */
+  --bg-void: #030711;
+  --bg-elevated: rgba(7, 18, 36, 0.76);
+  --enkho-navy: #082444;
+  --enkho-cyan: #00f0ff;
+  --enkho-sky: #38bdf8;
+  --grid-line: rgba(148, 163, 184, 0.11);
+
+  /* Emil Kowalski Strong Custom Easing Curves (never ease-in on UI) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Strict UI Duration Budgets (<300ms for UI) */
+  --dur-press: 140ms;
+  --dur-tooltip: 140ms;
+  --dur-ui: 200ms;
+  --dur-drawer: 320ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: #f8fafc;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 72% 18%, rgba(14, 165, 233, 0.13), transparent 46%),
+    radial-gradient(circle at 18% 78%, rgba(8, 36, 68, 0.42), transparent 52%),
+    var(--bg-void);
+  overflow-x: clip;
+}
+
+/* Fixed Full-Viewport WebGL Canvas */
+#enkho-webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* When WebGL DOMMeshSync is active on fine-pointer desktop, soften underlying HTML video so 3D shader plane shines cleanly while preserving accessible fallback */
+html[data-webgl-planes="synced"] .js-webgl-plane video {
+  opacity: 0.18;
+  transition: opacity 220ms var(--ease-out);
+}
+
+html[data-webgl-planes="native"] .js-webgl-plane video {
+  opacity: 1;
+}
+
+/* Tactile Preloader — fast, interruptible, never scale(0) */
+#enkho-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #030711;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+#enkho-preloader[data-ready="true"] {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+/* Tactile Pressable Feedback (Emil Kowalski rule: scale(0.97) on :active in 140ms ease-out) */
+.enkho-pressable {
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) ease,
+    border-color var(--dur-ui) ease,
+    color var(--dur-ui) ease;
+}
+
+.enkho-pressable:active {
+  transform: scale(0.97);
+}
+
+/* Magnetic wrapper smooth return */
+.js-magnetic {
+  transition: transform 220ms var(--ease-out);
+  will-change: transform;
+}
+
+/* Blur-masked state crossfade (<20px Safari-safe) */
+.enkho-blur-swap {
+  transition: filter 180ms ease, opacity 180ms ease;
+}
+
+.enkho-blur-swap.is-transitioning {
+  filter: blur(2px);
+  opacity: 0.68;
+}
+
+/* Origin-aware tooltips + skip delay/animation on subsequent hovers */
+.enkho-tooltip {
+  --transform-origin: top center;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: var(--transform-origin);
+  transition:
+    transform var(--dur-tooltip) var(--ease-out),
+    opacity var(--dur-tooltip) var(--ease-out);
+  transition-delay: 240ms;
+}
+
+.enkho-tooltip[data-open="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.enkho-tooltip[data-instant="true"] {
+  transition-duration: 0ms;
+  transition-delay: 0ms;
+}
+
+/* Staggered Hero Entry (30-80ms stagger, starting from scale(0.96) + translateY(10px), never blocking pointer) */
+.enkho-stagger-item {
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 280ms var(--ease-out);
+}
+
+html[data-app-ready="true"] .enkho-stagger-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+html[data-app-ready="true"] .enkho-stagger-1 { transition-delay: 0ms; }
+html[data-app-ready="true"] .enkho-stagger-2 { transition-delay: 50ms; }
+html[data-app-ready="true"] .enkho-stagger-3 { transition-delay: 100ms; }
+html[data-app-ready="true"] .enkho-stagger-4 { transition-delay: 150ms; }
+
+/* Scroll-triggered clip-path & transform reveal */
+.js-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+
+.js-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clip-path media wipe reveal */
+.js-clip-reveal {
+  clip-path: inset(0 0 100% 0 round 16px);
+  transition: clip-path 520ms var(--ease-in-out);
+}
+
+.js-reveal[data-visible="true"] .js-clip-reveal,
+.js-clip-reveal[data-visible="true"] {
+  clip-path: inset(0 0 0% 0 round 16px);
+}
+
+/* Case Study Sheet / Drawer Choreography (Asymmetric enter/exit + instant keyboard close) */
+#case-study-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out);
+}
+
+#case-study-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 280ms var(--ease-out);
+}
+
+#case-study-drawer {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  /* Asymmetric exit: snappier 210ms exit when closing via button/flick */
+  transition:
+    transform 210ms var(--ease-out),
+    opacity 190ms var(--ease-out);
+}
+
+#case-study-drawer[data-open="true"] {
+  transform: translateY(0%);
+  opacity: 1;
+  pointer-events: auto;
+  /* iOS-like drawer curve on enter */
+  transition:
+    transform var(--dur-drawer) var(--ease-drawer),
+    opacity 240ms var(--ease-out);
+}
+
+#case-study-backdrop[data-instant="true"],
+#case-study-drawer[data-instant="true"] {
+  transition-duration: 0ms !important;
+}
+
+/* Duplicated Tab Clip Overlay */
+#arch-tabs-clip-layer {
+  transition: clip-path 220ms var(--ease-in-out);
+}
+
+/* Custom Editorial Crosshair Cursor (Fine pointer only) */
+#enkho-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #enkho-cursor {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
+    pointer-events: none;
+    z-index: 80;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  #enkho-cursor-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    transition: transform 180ms var(--ease-out), background-color 180ms ease, border-color 180ms ease;
+  }
+
+  #enkho-cursor[data-hover="true"] #enkho-cursor-ring {
+    transform: scale(1.55);
+    background-color: rgba(0, 240, 255, 0.09);
+    border-color: rgba(0, 240, 255, 0.85);
+  }
+
+  /* Gate card hover elevation strictly behind hover + fine pointer */
+  .enkho-card-hover {
+    transition: transform 220ms var(--ease-out), border-color 220ms ease;
+  }
+
+  .enkho-card-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.42);
+  }
+}
+
+/* Tabular numbers everywhere numeric values update or align */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced Motion: Preserve comprehension fades & color feedback; eliminate spatial movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #enkho-cursor {
+    display: none !important;
+  }
+
+  .enkho-stagger-item,
+  .js-reveal {
+    transform: none !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  .js-clip-reveal {
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .enkho-pressable:active,
+  .enkho-card-hover:hover {
+    transform: none !important;
+  }
+
+  #case-study-drawer {
+    transform: none !important;
+    transition: opacity 180ms ease !important;
+  }
+}

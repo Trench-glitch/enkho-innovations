@@ -1,0 +1,22 @@
+{
+  "name": "enkho-lusion-platform",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "ENKHO Innovations — Lusion-style Interactive 3D Storytelling & WebGL Architecture",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.5.0",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.14",
+    "@types/three": "^0.174.0",
+    "tailwindcss": "^4.0.14",
+    "typescript": "^5.8.2"
+  }
+}
