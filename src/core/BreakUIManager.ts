@@ -348,7 +348,7 @@ export class BreakUIManager {
     // Right group: shrink-0 Status Badge + Tabular-Nums RPS & Latency (never truncated!)
     const right = document.createElement('div');
     right.className =
-      'flex items-center justify-between sm:justify-end gap-3 shrink-0 w-full sm:w-auto pl-13 sm:pl-0';
+      'flex items-center justify-between sm:justify-end gap-3 shrink-0 w-full sm:w-auto pl-[54px] sm:pl-0';
 
     const statusStyles: Record<TelemetryNodeRecord['status'], string> = {
       active: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
