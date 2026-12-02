@@ -21,73 +21,68 @@ const beats = [
   id="spline-scroll-section"
   class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 border-t border-slate-800/65"
 >
-  <!-- Tall Scroll Choreography Track (230vh) -->
+  <!-- Tall Scroll Choreography Track (220vh) -->
   <div class="relative min-h-[220vh] py-16 sm:py-24">
-    <!-- Sticky Viewport Frame -->
-    <div class="sticky top-24 space-y-6">
-      <!-- Editorial Header Rail -->
-      <div class="flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono tracking-[0.2em] uppercase text-slate-400">
+    <!-- Sticky Full-Background Stage Frame -->
+    <div class="sticky top-24 relative rounded-3xl border border-slate-800/85 bg-slate-950/90 overflow-hidden min-h-[76dvh] flex flex-col justify-between p-6 sm:p-10 shadow-[0_24px_80px_rgba(2,8,23,0.75)]">
+      <!-- Full-Bleed Spline Background Layer (bottom 56px cropped to cut "Built with Spline" corner) -->
+      <div class="absolute inset-0 overflow-hidden">
+        <canvas
+          id="spline-scroll-canvas"
+          data-loaded="false"
+          class="absolute inset-x-0 top-0 w-full h-[calc(100%+56px)] block opacity-0 data-[loaded=true]:opacity-100 transition-opacity duration-300"
+          aria-label="Interactive 3D Spline background scroll animation"
+        ></canvas>
+        <!-- Subtle midnight navy gradient scrim for editorial legibility -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/35 to-slate-950/80"></div>
+      </div>
+
+      <!-- Foreground Editorial Header Rail -->
+      <div class="pointer-events-none relative z-10 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono tracking-[0.2em] uppercase text-slate-300">
         <div class="flex items-center gap-3">
           <span class="text-cyan-400">02</span>
           <span class="w-6 h-px bg-slate-700" aria-hidden="true"></span>
           <span>Interactive Spline Scroll Stage</span>
         </div>
-        <div class="flex items-center gap-4 tabular-nums">
-          <span id="spline-scroll-status" class="text-slate-400">LOADING 3D SCENE…</span>
+        <div class="flex items-center gap-4 tabular-nums px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-800">
+          <span id="spline-scroll-status" class="text-slate-300">LOADING 3D SCENE…</span>
           <span class="text-cyan-400 font-semibold"><span id="spline-scroll-pct">000</span>%</span>
         </div>
       </div>
 
-      <!-- Stage Grid: Sticky Spline Canvas + 3 Scroll Beats -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Spline Canvas Container -->
-        <div class="lg:col-span-8 relative rounded-2xl bg-slate-950/85 border border-slate-800/85 overflow-hidden min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] shadow-[0_24px_80px_rgba(2,8,23,0.75)]">
-          <canvas
-            id="spline-scroll-canvas"
-            data-loaded="false"
-            class="w-full h-full block opacity-0 data-[loaded=true]:opacity-100 transition-opacity duration-300"
-            aria-label="Interactive 3D Spline scroll animation"
-          ></canvas>
-
-          <!-- Top-left HUD badge -->
-          <div class="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-slate-800 font-mono text-[11px] tracking-wider text-slate-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-            <span>SPLINE // SCROLL CHOREOGRAPHY</span>
-          </div>
-
-          <!-- Bottom Progress Bar (scaleX GPU-only) -->
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-slate-900">
+      <!-- Foreground Narrative Beats layered over Spline Background -->
+      <div class="pointer-events-none relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end my-auto py-8">
+        <div class="lg:col-span-5 space-y-3 pointer-events-auto">
+          {beats.map((b, i) => (
             <div
-              id="spline-scroll-bar"
-              class="h-full w-full bg-cyan-400 origin-left"
-              style="transform: scaleX(0);"
-            ></div>
-          </div>
-        </div>
-
-        <!-- Synchronized Narrative Beats -->
-        <div class="lg:col-span-4 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            {beats.map((b, i) => (
-              <div
-                data-spline-beat={i}
-                data-active={i === 0 ? 'true' : 'false'}
-                class="rounded-2xl p-5 border border-slate-800/80 bg-slate-950/70 backdrop-blur-md transition-colors duration-200 data-[active=true]:border-cyan-400/60 data-[active=true]:bg-slate-900/85"
-              >
-                <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-slate-400 data-[active=true]:text-cyan-400">
-                  {b.code}
-                </div>
-                <h3 class="text-lg font-semibold text-slate-100 mt-1.5">{b.title}</h3>
-                <p class="text-sm text-slate-300/90 leading-relaxed mt-1.5">{b.copy}</p>
+              data-spline-beat={i}
+              data-active={i === 0 ? 'true' : 'false'}
+              class="rounded-2xl p-4 sm:p-5 border border-slate-800/80 bg-slate-950/70 backdrop-blur-md transition-colors duration-200 data-[active=true]:border-cyan-400/70 data-[active=true]:bg-slate-900/85"
+            >
+              <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-slate-400">
+                {b.code}
               </div>
-            ))}
-          </div>
+              <h3 class="text-base sm:text-lg font-semibold text-slate-100 mt-1">{b.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed mt-1">{b.copy}</p>
+            </div>
+          ))}
+        </div>
 
-          <div class="rounded-xl px-4 py-3 bg-slate-900/60 border border-slate-800/80 font-mono text-[11px] text-slate-400 flex items-center justify-between">
-            <span>SCROLL TO SCRUB 3D STAGE</span>
-            <span class="text-cyan-400">↓</span>
+        <div class="lg:col-span-7 hidden lg:flex justify-end items-end">
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-800 font-mono text-[11px] text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            <span>DRAG OR SCROLL TO SCRUB 3D STAGE</span>
           </div>
         </div>
+      </div>
+
+      <!-- Bottom Progress Bar (scaleX GPU-only) -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1 bg-slate-900/90">
+        <div
+          id="spline-scroll-bar"
+          class="h-full w-full bg-cyan-400 origin-left"
+          style="transform: scaleX(0);"
+        ></div>
       </div>
     </div>
   </div>
