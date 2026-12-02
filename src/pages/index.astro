@@ -379,10 +379,12 @@ import CommandPalette from '../components/CommandPalette.astro';
     <script>
       import { App } from '../core/App';
       import { BreakUIManager } from '../core/BreakUIManager';
+      import { initTextFx } from '../core/TextFx';
 
       window.addEventListener('DOMContentLoaded', () => {
         new App();
         new BreakUIManager();
+        initTextFx();
       });
     </script>
   </body>
