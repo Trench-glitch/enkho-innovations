@@ -1,10 +1,15 @@
 /**
  * Client-side enquiry controller with inline validation, tactile discipline pills,
- * blur-masked Copy Email feedback, and deterministic enquiry brief confirmation.
+ * blur-masked Copy Email feedback, and live POST /api/enquiry dispatch (Resend + Supabase)
+ * with graceful mailto fallback in local Vite/Astro dev.
  */
 export class ContactForm {
   private formEl: HTMLFormElement | null;
+  private submitBtn: HTMLButtonElement | null;
+  private submitLabel: HTMLElement | null;
   private successEl: HTMLElement | null;
+  private successTitleEl: HTMLElement | null;
+  private successCopyEl: HTMLElement | null;
   private refEl: HTMLElement | null;
   private mailtoBackupEl: HTMLAnchorElement | null;
   private resetBtn: HTMLButtonElement | null;
@@ -14,11 +19,15 @@ export class ContactForm {
   private disciplineInput: HTMLInputElement | null;
   private pillButtons: HTMLButtonElement[];
 
-  private readonly CONTACT_EMAIL = 'innovate@enkho.example.com';
+  private readonly CONTACT_EMAIL = 'lwazizvenyika@gmail.com';
 
   constructor() {
     this.formEl = document.getElementById('enkho-enquiry-form') as HTMLFormElement | null;
+    this.submitBtn = this.formEl?.querySelector<HTMLButtonElement>('button[type="submit"]') ?? null;
+    this.submitLabel = this.submitBtn?.querySelector('span') ?? null;
     this.successEl = document.getElementById('enquiry-success-panel');
+    this.successTitleEl = document.getElementById('enquiry-success-title');
+    this.successCopyEl = document.getElementById('enquiry-success-copy');
     this.refEl = document.getElementById('enquiry-ref-code');
     this.mailtoBackupEl = document.getElementById('enquiry-mailto-link') as HTMLAnchorElement | null;
     this.resetBtn = document.getElementById('enquiry-reset-btn') as HTMLButtonElement | null;
@@ -35,7 +44,6 @@ export class ContactForm {
   }
 
   private bindEvents(): void {
-    // 1. Discipline selector pills
     this.pillButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const value = btn.dataset.enquiryPill || '';
@@ -48,12 +56,11 @@ export class ContactForm {
       });
     });
 
-    // 2. One-click copy email with blur-masked crossfade
     this.copyEmailBtn?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(this.CONTACT_EMAIL);
       } catch {
-        // Ignore clipboard errors in restricted contexts
+        // Ignore clipboard restrictions
       }
       if (this.copyEmailLabel) {
         this.copyEmailLabel.classList.add('is-transitioning');
@@ -77,8 +84,7 @@ export class ContactForm {
       }
     });
 
-    // 3. Form submission
-    this.formEl?.addEventListener('submit', (e) => {
+    this.formEl?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!this.formEl) return;
 
@@ -99,18 +105,52 @@ export class ContactForm {
       }
 
       if (this.errorEl) this.errorEl.hidden = true;
+      if (this.submitBtn) this.submitBtn.disabled = true;
+      if (this.submitLabel) this.submitLabel.textContent = 'Sending…';
 
-      // Deterministic reference code
-      const code = `ENK-${String(Math.floor(1000 + (Date.now() % 9000)))}`;
-      if (this.refEl) this.refEl.textContent = code;
+      let reference = `ENK-${String(Math.floor(1000 + (Date.now() % 9000)))}`;
+      let deliveredLive = false;
 
-      // Pre-fill mailto backup link so the customer can also dispatch via their mail client
+      try {
+        const res = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, company, discipline, message }),
+        });
+
+        if (res.ok) {
+          const json = (await res.json()) as { ok?: boolean; reference?: string };
+          if (json.ok && json.reference) {
+            reference = json.reference;
+            deliveredLive = true;
+          }
+        }
+      } catch {
+        deliveredLive = false;
+      } finally {
+        if (this.submitBtn) this.submitBtn.disabled = false;
+        if (this.submitLabel) this.submitLabel.textContent = 'Send Enquiry';
+      }
+
+      if (this.refEl) this.refEl.textContent = reference;
+
       if (this.mailtoBackupEl) {
-        const subject = encodeURIComponent(`[${code}] Enquiry: ${discipline} — ${company || name}`);
+        const subject = encodeURIComponent(`[${reference}] Enquiry: ${discipline} — ${company || name}`);
         const body = encodeURIComponent(
-          `Reference: ${code}\nName: ${name}\nEmail: ${email}\nCompany: ${company || '—'}\nDiscipline: ${discipline}\n\nProject Brief:\n${message}`
+          `Reference: ${reference}\nName: ${name}\nEmail: ${email}\nCompany: ${company || '—'}\nDiscipline: ${discipline}\n\nProject Brief:\n${message}`
         );
         this.mailtoBackupEl.href = `mailto:${this.CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      }
+
+      if (this.successTitleEl) {
+        this.successTitleEl.textContent = deliveredLive
+          ? 'Enquiry received.'
+          : 'Your enquiry is ready to dispatch.';
+      }
+      if (this.successCopyEl) {
+        this.successCopyEl.textContent = deliveredLive
+          ? 'We have logged your project brief and notified our engineering desk. Expect a reply within one business day.'
+          : 'Click below to send your structured brief directly from your email client, or reset to edit your details.';
       }
 
       this.formEl.hidden = true;
@@ -120,7 +160,6 @@ export class ContactForm {
       }
     });
 
-    // 4. Send another enquiry
     this.resetBtn?.addEventListener('click', () => {
       if (!this.formEl || !this.successEl) return;
       this.formEl.reset();

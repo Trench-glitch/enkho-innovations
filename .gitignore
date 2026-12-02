@@ -3,4 +3,5 @@ dist/
 node_modules/
 .env
 .env.*
+.dev.vars
 .DS_Store
