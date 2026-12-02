@@ -170,8 +170,13 @@ export class HeroScene {
       this.outerRing.rotation.y = -time * 0.04;
     }
 
-    // Scroll choreography: gently translate sculpture into background editorial cadence
-    const targetX = window.innerWidth >= 1024 ? 1.15 - scrollProgress * 1.65 : 0;
+    // Responsive scale + scroll choreography across mobile, tablet, and desktop
+    const vw = window.innerWidth;
+    const targetScale = vw < 640 ? 0.72 : vw < 1024 ? 0.86 : 1.0;
+    const currentScale = this.group.scale.x;
+    this.group.scale.setScalar(currentScale + (targetScale - currentScale) * Math.min(1, dt * 6));
+
+    const targetX = vw >= 1024 ? 1.15 - scrollProgress * 1.65 : 0;
     const targetY = 0.15 + Math.sin(scrollProgress * Math.PI) * -0.45;
     const targetZ = -scrollProgress * 1.4;
 

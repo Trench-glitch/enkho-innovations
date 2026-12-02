@@ -22,9 +22,9 @@ const beats = [
   class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 border-t border-slate-800/65"
 >
   <!-- Tall Scroll Choreography Track (220vh) -->
-  <div class="relative min-h-[220vh] py-16 sm:py-24">
+  <div class="relative min-h-[200vh] sm:min-h-[220vh] py-12 sm:py-24">
     <!-- Sticky Full-Background Stage Frame -->
-    <div class="sticky top-24 relative rounded-3xl border border-slate-800/85 bg-slate-950/90 overflow-hidden min-h-[76dvh] flex flex-col justify-between p-6 sm:p-10 shadow-[0_24px_80px_rgba(2,8,23,0.75)]">
+    <div class="sticky top-20 sm:top-24 relative rounded-2xl sm:rounded-3xl border border-slate-800/85 bg-slate-950/90 overflow-hidden min-h-[72dvh] sm:min-h-[76dvh] flex flex-col justify-between p-4 sm:p-8 lg:p-10 shadow-[0_24px_80px_rgba(2,8,23,0.75)]">
       <!-- Full-Bleed Spline Background Layer (bottom 56px cropped to cut "Built with Spline" corner) -->
       <div class="absolute inset-0 overflow-hidden">
         <canvas
@@ -51,19 +51,19 @@ const beats = [
       </div>
 
       <!-- Foreground Narrative Beats layered over Spline Background -->
-      <div class="pointer-events-none relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end my-auto py-8">
-        <div class="lg:col-span-5 space-y-3 pointer-events-auto">
+      <div class="pointer-events-none relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end my-auto py-4 sm:py-8">
+        <div class="lg:col-span-5 space-y-2.5 sm:space-y-3 pointer-events-auto">
           {beats.map((b, i) => (
             <div
               data-spline-beat={i}
               data-active={i === 0 ? 'true' : 'false'}
-              class="rounded-2xl p-4 sm:p-5 border border-slate-800/80 bg-slate-950/70 backdrop-blur-md transition-colors duration-200 data-[active=true]:border-cyan-400/70 data-[active=true]:bg-slate-900/85"
+              class="rounded-xl sm:rounded-2xl p-3.5 sm:p-5 border border-slate-800/80 bg-slate-950/75 backdrop-blur-md transition-colors duration-200 data-[active=true]:border-cyan-400/70 data-[active=true]:bg-slate-900/85"
             >
-              <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-slate-400">
+              <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-slate-400">
                 {b.code}
               </div>
-              <h3 class="text-base sm:text-lg font-semibold text-slate-100 mt-1">{b.title}</h3>
-              <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed mt-1">{b.copy}</p>
+              <h3 class="text-sm sm:text-lg font-semibold text-slate-100 mt-0.5 sm:mt-1">{b.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed mt-0.5 sm:mt-1">{b.copy}</p>
             </div>
           ))}
         </div>

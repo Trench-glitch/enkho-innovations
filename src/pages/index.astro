@@ -64,7 +64,7 @@ import ContactSection from '../components/ContactSection.astro';
     <!-- Main Semantic Editorial Layer -->
     <main class="relative z-10">
       <!-- HERO SECTION -->
-      <section class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-32 sm:pt-40 pb-20 sm:pb-28 min-h-[92dvh] flex flex-col justify-between">
+      <section class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-24 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 min-h-[88dvh] sm:min-h-[92dvh] flex flex-col justify-between">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
           <!-- Editorial Typography Column -->
           <div class="lg:col-span-7 space-y-7">
@@ -87,7 +87,7 @@ import ContactSection from '../components/ContactSection.astro';
             <div class="enkho-stagger-item enkho-stagger-4 flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#systems"
-                class="enkho-pressable js-tactile-btn js-magnetic min-h-12 px-6 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm tracking-wide inline-flex items-center gap-2.5 shadow-[0_0_32px_rgba(198, 255, 46,0.32)]"
+                class="enkho-pressable js-tactile-btn js-magnetic min-h-12 px-6 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm tracking-wide inline-flex items-center gap-2.5 shadow-[0_0_32px_rgba(198,255,46,0.32)]"
               >
                 <span>Explore Flagship Systems</span>
                 <span aria-hidden="true">↓</span>
@@ -214,9 +214,9 @@ import ContactSection from '../components/ContactSection.astro';
         </div>
       </CrosshairGrid>
 
-      <!-- 02 // ARCHITECTURE PILLARS (Duplicated Clip-Path Tabs for Seamless Color Transitions) -->
-      <CrosshairGrid id="architecture" sectionCode="03" sectionLabel="Tactile Engineering & Architecture">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- 04 // ARCHITECTURE PILLARS (Duplicated Clip-Path Tabs for Seamless Color Transitions) -->
+      <CrosshairGrid id="architecture" sectionCode="04" sectionLabel="Tactile Engineering & Architecture">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div class="lg:col-span-5 space-y-4">
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
               Zero hard cuts. Pure physical continuity.
@@ -228,14 +228,14 @@ import ContactSection from '../components/ContactSection.astro';
 
           <div class="lg:col-span-7 space-y-6">
             <!-- Emil Kowalski Duplicated Clip-Path Tab Bar -->
-            <div class="relative inline-grid grid-cols-3 p-1 rounded-full bg-slate-900/90 border border-slate-800 w-full sm:w-auto">
+            <div class="relative grid sm:inline-grid grid-cols-3 p-1 rounded-full bg-slate-900/90 border border-slate-800 w-full sm:w-auto">
               <!-- Base Inactive Layer -->
               <button
                 type="button"
                 role="tab"
                 aria-selected="true"
                 data-arch-tab="0"
-                class="enkho-pressable min-h-11 px-4 sm:px-5 rounded-full text-xs font-mono uppercase tracking-wider text-slate-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+                class="enkho-pressable min-h-11 px-2 sm:px-5 rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 truncate cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
               >
                 01 · Physics
               </button>
@@ -244,7 +244,7 @@ import ContactSection from '../components/ContactSection.astro';
                 role="tab"
                 aria-selected="false"
                 data-arch-tab="1"
-                class="enkho-pressable min-h-11 px-4 sm:px-5 rounded-full text-xs font-mono uppercase tracking-wider text-slate-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+                class="enkho-pressable min-h-11 px-2 sm:px-5 rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 truncate cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
               >
                 02 · Pipeline
               </button>
@@ -253,7 +253,7 @@ import ContactSection from '../components/ContactSection.astro';
                 role="tab"
                 aria-selected="false"
                 data-arch-tab="2"
-                class="enkho-pressable min-h-11 px-4 sm:px-5 rounded-full text-xs font-mono uppercase tracking-wider text-slate-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+                class="enkho-pressable min-h-11 px-2 sm:px-5 rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 truncate cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
               >
                 03 · Craft
               </button>
@@ -265,13 +265,13 @@ import ContactSection from '../components/ContactSection.astro';
                 class="pointer-events-none absolute inset-1 grid grid-cols-3 bg-cyan-400 text-slate-950 rounded-full"
                 style="clip-path: inset(0 66.67% 0 0% round 9999px);"
               >
-                <span class="flex items-center justify-center text-xs font-mono font-semibold uppercase tracking-wider">
+                <span class="flex items-center justify-center px-2 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider truncate">
                   01 · Physics
                 </span>
-                <span class="flex items-center justify-center text-xs font-mono font-semibold uppercase tracking-wider">
+                <span class="flex items-center justify-center px-2 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider truncate">
                   02 · Pipeline
                 </span>
-                <span class="flex items-center justify-center text-xs font-mono font-semibold uppercase tracking-wider">
+                <span class="flex items-center justify-center px-2 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider truncate">
                   03 · Craft
                 </span>
               </div>
@@ -319,8 +319,8 @@ import ContactSection from '../components/ContactSection.astro';
         </div>
       </CrosshairGrid>
 
-      <!-- 03 // LIVE AUTONOMOUS TELEMETRY REGISTRY (Stress-tested & Virtualized) -->
-      <CrosshairGrid id="telemetry" sectionCode="04" sectionLabel="Live Autonomous Fleet Registry">
+      <!-- 05 // LIVE AUTONOMOUS TELEMETRY REGISTRY (Stress-tested & Virtualized) -->
+      <CrosshairGrid id="telemetry" sectionCode="05" sectionLabel="Live Autonomous Fleet Registry">
         <div class="max-w-3xl mb-10 space-y-3">
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Production-hardened operator & enclave telemetry.
@@ -333,8 +333,8 @@ import ContactSection from '../components/ContactSection.astro';
         <TelemetryRegistry />
       </CrosshairGrid>
 
-      <!-- 05 // CUSTOMER ENQUIRY & CONTACT -->
-      <CrosshairGrid id="genesis" sectionCode="05" sectionLabel="Initiate Autonomous Transformation">
+      <!-- 06 // CUSTOMER ENQUIRY & CONTACT -->
+      <CrosshairGrid id="genesis" sectionCode="06" sectionLabel="Initiate Autonomous Transformation">
         <ContactSection />
 
         <footer class="mt-14 pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">

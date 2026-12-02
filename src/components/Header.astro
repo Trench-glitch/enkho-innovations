@@ -1,11 +1,11 @@
 ---
 ---
-<header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 pt-4 pointer-events-none">
-  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-5 py-2.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-800/80 shadow-[0_12px_40px_rgba(2,8,23,0.65)] pointer-events-auto">
+<header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-8 pt-3 sm:pt-4 pointer-events-none">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-slate-800/80 shadow-[0_12px_40px_rgba(2,8,23,0.65)] pointer-events-auto">
     <!-- Brand Identity -->
     <a
       href="#top"
-      class="enkho-pressable flex items-center gap-3 min-h-11 pr-2 rounded-full focus-visible:outline-2 focus-visible:outline-cyan-400"
+      class="enkho-pressable flex items-center gap-2.5 sm:gap-3 min-h-11 pr-1 sm:pr-2 rounded-full shrink-0 focus-visible:outline-2 focus-visible:outline-cyan-400"
       aria-label="ENKHO Innovations Home"
     >
       <img
@@ -13,23 +13,29 @@
         alt=""
         width="34"
         height="34"
-        class="w-[34px] h-[34px] shrink-0"
+        class="w-7 h-7 sm:w-[34px] sm:h-[34px] shrink-0"
       />
       <div class="leading-none">
-        <span class="block text-sm font-bold tracking-[0.22em] text-slate-100">ENKHO</span>
-        <span class="block text-[10px] font-medium tracking-[0.16em] text-cyan-400/90 lowercase mt-0.5">
+        <span class="block text-xs sm:text-sm font-bold tracking-[0.2em] sm:tracking-[0.22em] text-slate-100">ENKHO</span>
+        <span class="block text-[9px] sm:text-[10px] font-medium tracking-[0.14em] sm:tracking-[0.16em] text-cyan-400/90 lowercase mt-0.5">
           innovations
         </span>
       </div>
     </a>
 
-    <!-- Swiss Editorial Navigation -->
-    <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+    <!-- Swiss Editorial Navigation (Desktop) -->
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
       <a
         href="#services"
         class="enkho-pressable px-3.5 py-2 rounded-full text-xs font-medium tracking-wider uppercase text-slate-300 hover:text-white hover:bg-slate-800/60"
       >
         Services
+      </a>
+      <a
+        href="#spline-scroll-section"
+        class="enkho-pressable px-3.5 py-2 rounded-full text-xs font-medium tracking-wider uppercase text-slate-300 hover:text-white hover:bg-slate-800/60"
+      >
+        3D Stage
       </a>
       <a
         href="#systems"
@@ -57,16 +63,16 @@
       </a>
     </nav>
 
-    <!-- Actions: Instant Cmd+K + Spatial Audio Toggle -->
-    <div class="flex items-center gap-2">
-      <div class="relative" data-tooltip>
+    <!-- Actions: Mobile Menu + Instant Cmd+K + Spatial Audio Toggle -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="relative hidden sm:block" data-tooltip>
         <button
           id="open-cmd-btn"
           type="button"
           class="enkho-pressable js-tactile-btn min-h-11 px-3.5 rounded-full bg-slate-900/90 border border-slate-700/70 hover:border-cyan-400/50 text-xs font-mono text-slate-300 flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
           aria-label="Open Command Palette"
         >
-          <span class="hidden sm:inline text-slate-400">INDEX</span>
+          <span class="hidden md:inline text-slate-400">INDEX</span>
           <kbd class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
             ⌘K
           </kbd>
@@ -84,14 +90,14 @@
           id="sound-toggle-btn"
           type="button"
           aria-pressed="false"
-          class="enkho-pressable js-magnetic min-h-11 px-3.5 rounded-full bg-sky-950/60 border border-cyan-500/30 hover:border-cyan-400/70 text-[11px] font-mono tracking-wider text-cyan-200 flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+          class="enkho-pressable js-magnetic min-h-11 px-2.5 sm:px-3.5 rounded-full bg-sky-950/60 border border-cyan-500/30 hover:border-cyan-400/70 text-[10px] sm:text-[11px] font-mono tracking-wider text-cyan-200 flex items-center gap-1.5 sm:gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
         >
           <span
             id="sound-toggle-dot"
             data-active="false"
-            class="w-2 h-2 rounded-full bg-slate-500 data-[active=true]:bg-cyan-400 data-[active=true]:shadow-[0_0_10px_#C6FF2E] transition-colors"
+            class="w-2 h-2 rounded-full bg-slate-500 data-[active=true]:bg-cyan-400 data-[active=true]:shadow-[0_0_10px_#C6FF2E] transition-colors shrink-0"
           ></span>
-          <span id="sound-toggle-label" class="enkho-blur-swap">SOUND OFF</span>
+          <span id="sound-toggle-label" class="enkho-blur-swap whitespace-nowrap">SOUND OFF</span>
         </button>
         <div
           role="tooltip"
@@ -100,6 +106,73 @@
           Reactive Web Audio synth
         </div>
       </div>
+
+      <!-- Mobile / Tablet Menu Toggle (< lg) -->
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="enkho-pressable lg:hidden min-h-11 min-w-11 px-3 rounded-full bg-slate-900/90 border border-slate-700/70 text-xs font-mono text-slate-200 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+      >
+        <span id="mobile-nav-icon">MENU</span>
+      </button>
     </div>
   </div>
+
+  <!-- Mobile / Tablet Dropdown Navigation Drawer -->
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Mobile Navigation"
+    hidden
+    class="lg:hidden max-w-7xl mx-auto mt-2 p-2 rounded-2xl bg-slate-950/95 backdrop-blur-xl border border-slate-800/90 shadow-2xl pointer-events-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5"
+  >
+    <a href="#services" class="enkho-pressable min-h-11 px-3.5 rounded-xl text-xs font-mono uppercase tracking-wider text-slate-200 hover:bg-slate-900 flex items-center">
+      01 · Services
+    </a>
+    <a href="#spline-scroll-section" class="enkho-pressable min-h-11 px-3.5 rounded-xl text-xs font-mono uppercase tracking-wider text-slate-200 hover:bg-slate-900 flex items-center">
+      02 · 3D Stage
+    </a>
+    <a href="#systems" class="enkho-pressable min-h-11 px-3.5 rounded-xl text-xs font-mono uppercase tracking-wider text-slate-200 hover:bg-slate-900 flex items-center">
+      03 · Systems
+    </a>
+    <a href="#architecture" class="enkho-pressable min-h-11 px-3.5 rounded-xl text-xs font-mono uppercase tracking-wider text-slate-200 hover:bg-slate-900 flex items-center">
+      04 · Architecture
+    </a>
+    <a href="#telemetry" class="enkho-pressable min-h-11 px-3.5 rounded-xl text-xs font-mono uppercase tracking-wider text-slate-200 hover:bg-slate-900 flex items-center">
+      05 · Telemetry
+    </a>
+    <a href="#contact" class="enkho-pressable min-h-11 px-3.5 rounded-xl text-xs font-mono uppercase tracking-wider text-cyan-300 bg-cyan-400/10 border border-cyan-400/30 flex items-center">
+      06 · Contact
+    </a>
+  </nav>
 </header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-nav-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const icon = document.getElementById('mobile-nav-icon');
+
+  if (toggleBtn && drawer) {
+    const setOpen = (open: boolean) => {
+      drawer.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (icon) icon.textContent = open ? 'CLOSE' : 'MENU';
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      setOpen(drawer.hidden);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hidden) {
+        setOpen(false);
+      }
+    });
+  }
+</script>

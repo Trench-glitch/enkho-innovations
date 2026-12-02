@@ -72,6 +72,8 @@ export class Renderer {
     this.viewport.dpr = effectiveDpr;
 
     this.camera.aspect = w / h;
+    // Step camera back slightly on portrait mobile viewports so hero sculpture stays framed
+    this.camera.position.z = this.camera.aspect < 0.85 ? 7.1 : 5.6;
     this.camera.updateProjectionMatrix();
 
     this.instance.setPixelRatio(effectiveDpr);
