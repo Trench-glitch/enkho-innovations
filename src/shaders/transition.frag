@@ -37,6 +37,6 @@ void main() {
   float edge = smoothstep(wave * 1.25 + 0.06, wave * 1.25 - 0.08, organicMask);
   float rim = smoothstep(0.02, 0.45, edge) * (1.0 - smoothstep(0.55, 0.98, edge));
 
-  vec3 col = mix(uWipeColor, vec3(0.0, 0.92, 1.0), rim * 0.85);
+  vec3 col = mix(uWipeColor, vec3(0.776, 1.0, 0.18), rim * 0.85);
   gl_FragColor = vec4(col, edge * 0.92);
 }

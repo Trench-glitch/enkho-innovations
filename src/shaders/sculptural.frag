@@ -49,10 +49,11 @@ void main() {
   float pulse = smoothstep(0.4, 1.0, sin(vUv.x * 25.1327 - uTime * 2.4) * 0.5 + 0.5);
 
   vec3 baseColor = mix(uColorDeep, uColorMid, subsurface * 0.78 + diffFill * 0.25);
-  baseColor += uColorCyan * (fresnel * (0.88 + uCaseStudyAccent * 0.35));
-  baseColor += mix(uColorMid, uColorCyan, 0.7) * (vDisplacement * 1.45 + pulse * 0.18);
-  baseColor += vec3(0.78, 0.97, 1.0) * spec * 0.65;
-  baseColor += uColorCyan * fluidEnergy * 0.35;
+  // Navy body, cloud-white sheen, lime kept to a thin rim only
+  baseColor += uColorCyan * (pow(fresnel, 1.6) * (0.34 + uCaseStudyAccent * 0.2));
+  baseColor += mix(uColorMid, vec3(0.96, 0.97, 0.99), 0.5) * (vDisplacement * 0.9 + pulse * 0.08);
+  baseColor += vec3(0.96, 0.97, 0.99) * spec * 0.65;
+  baseColor += uColorCyan * fluidEnergy * 0.12;
 
   // Anti-banding dither
   baseColor += (ign(gl_FragCoord.xy) - 0.5) / 255.0;

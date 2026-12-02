@@ -8,11 +8,12 @@ export interface CaseStudyPalette {
   morph: number;
 }
 
+// Midnight navy bodies with a lime rim; each study shifts navy depth, never the lime
 const PALETTES: Record<string, CaseStudyPalette> = {
-  default: { deep: '#041124', mid: '#0C4A7E', cyan: '#00F0FF', morph: 0.0 },
-  'neural-telemetry': { deep: '#031528', mid: '#0284C7', cyan: '#38BDF8', morph: 0.65 },
-  'synaptic-core': { deep: '#090D2A', mid: '#2563EB', cyan: '#00F5FF', morph: 1.0 },
-  'genesis-protocol': { deep: '#041A24', mid: '#0891B2', cyan: '#67E8F9', morph: 0.45 },
+  default: { deep: '#0A1E44', mid: '#2358A8', cyan: '#C6FF2E', morph: 0.0 },
+  'neural-telemetry': { deep: '#04122B', mid: '#1B4585', cyan: '#C6FF2E', morph: 0.65 },
+  'synaptic-core': { deep: '#070C2A', mid: '#22398F', cyan: '#D6FF5C', morph: 1.0 },
+  'genesis-protocol': { deep: '#051A2E', mid: '#1B5278', cyan: '#B8F000', morph: 0.45 },
 };
 
 /**
@@ -52,3 +53,4 @@ export class CaseStudyScene {
     return this.activeSlug;
   }
 }
+

@@ -33,9 +33,9 @@ export class HeroScene {
         uPointerVelocity: { value: new THREE.Vector2(0, 0) },
         uDeformStrength: { value: 1.0 },
         uMorphCaseStudy: { value: 0.0 },
-        uColorDeep: { value: new THREE.Color('#041124') },
-        uColorMid: { value: new THREE.Color('#0C4A7E') },
-        uColorCyan: { value: new THREE.Color('#00F0FF') },
+        uColorDeep: { value: new THREE.Color('#0A1E44') },
+        uColorMid: { value: new THREE.Color('#2358A8') },
+        uColorCyan: { value: new THREE.Color('#C6FF2E') },
         uCaseStudyAccent: { value: 0.0 },
         uFluidMap: { value: null },
         uResolution: { value: new THREE.Vector2(1920, 1080) },
@@ -55,7 +55,7 @@ export class HeroScene {
     }
     const hexGeo = new THREE.BufferGeometry().setFromPoints(hexPts);
     const hexMat = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x6f8fc4,
       transparent: true,
       opacity: 0.24,
     });
@@ -76,7 +76,7 @@ export class HeroScene {
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
     const pMat = new THREE.PointsMaterial({
-      color: 0x00f0ff,
+      color: 0xc6ff2e,
       size: 0.032,
       transparent: true,
       opacity: 0.45,
@@ -89,7 +89,7 @@ export class HeroScene {
     // Soft-body synaptic nodes (InstancedMesh for single draw call)
     const nodeGeo = new THREE.IcosahedronGeometry(0.042, 1);
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: 0x7dd3fc,
+      color: 0xdfe9f7,
       transparent: true,
       opacity: 0.85,
     });
@@ -101,7 +101,7 @@ export class HeroScene {
     const lineGeo = new THREE.BufferGeometry();
     lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0x0ea5e9,
+      color: 0x4f6fa8,
       transparent: true,
       opacity: 0.22,
       blending: THREE.AdditiveBlending,
@@ -205,3 +205,4 @@ export class HeroScene {
     this.material.dispose();
   }
 }
+
