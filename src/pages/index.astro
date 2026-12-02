@@ -8,6 +8,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import TelemetryRegistry from '../components/TelemetryRegistry.astro';
 import CaseStudyDrawer from '../components/CaseStudyDrawer.astro';
 import CommandPalette from '../components/CommandPalette.astro';
+import ContactSection from '../components/ContactSection.astro';
 ---
 <!doctype html>
 <html lang="en" class="dark">
@@ -332,53 +333,9 @@ import CommandPalette from '../components/CommandPalette.astro';
         <TelemetryRegistry />
       </CrosshairGrid>
 
-      <!-- 04 // GENESIS BRAND FOOTER -->
+      <!-- 05 // CUSTOMER ENQUIRY & CONTACT -->
       <CrosshairGrid id="genesis" sectionCode="05" sectionLabel="Initiate Autonomous Transformation">
-        <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-sky-950/35 to-slate-950 border border-cyan-500/25 p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
-          <div class="space-y-5 max-w-2xl">
-            <div class="flex items-center gap-4">
-              <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shrink-0 shadow-lg overflow-hidden">
-                <img
-                  src="/assets/brand/enkho-logo.jpg"
-                  alt="ENKHO Innovations official emblem"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-              <div>
-                <div class="font-mono text-xs tracking-[0.22em] uppercase text-cyan-400">
-                  ENKHO INNOVATIONS
-                </div>
-                <div class="text-sm text-slate-300 mt-0.5">
-                  Automating Today. Innovating Tomorrow.
-                </div>
-              </div>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-              Ready to deploy autonomous intelligence?
-            </h2>
-            <p class="text-slate-300/90 text-base leading-relaxed">
-              Partner with ENKHO Innovations to architect self-healing telemetry planes, multi-agent reasoning engines, and tactile digital experiences.
-            </p>
-          </div>
-
-          <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 shrink-0 w-full sm:w-auto">
-            <a
-              href="mailto:innovate@enkho.example.com?subject=ENKHO%20Autonomous%20Architecture%20Brief"
-              class="enkho-pressable js-tactile-btn js-magnetic min-h-12 px-7 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm inline-flex items-center justify-center gap-2.5 shadow-[0_0_32px_rgba(198, 255, 46,0.3)]"
-            >
-              <span>Schedule Architecture Brief</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <button
-              type="button"
-              data-case-slug="neural-telemetry"
-              class="enkho-pressable js-tactile-btn min-h-12 px-7 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>Inspect Live System Spec</span>
-            </button>
-          </div>
-        </div>
+        <ContactSection />
 
         <footer class="mt-14 pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
           <span>© 2026 ENKHO INNOVATIONS. ALL SYSTEMS NOMINAL.</span>
@@ -397,6 +354,7 @@ import CommandPalette from '../components/CommandPalette.astro';
       import { BreakUIManager } from '../core/BreakUIManager';
       import { initTextFx, initCardsLayout } from '../core/TextFx';
       import { SplineScrollScene } from '../core/SplineScrollScene';
+      import { ContactForm } from '../core/ContactForm';
 
       window.addEventListener('DOMContentLoaded', () => {
         new App();
@@ -404,6 +362,7 @@ import CommandPalette from '../components/CommandPalette.astro';
         initTextFx();
         initCardsLayout();
         new SplineScrollScene();
+        new ContactForm();
       });
     </script>
   </body>

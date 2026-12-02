@@ -1,0 +1,219 @@
+---
+const disciplines = [
+  'Edge-Native Websites & Web Apps',
+  'Zero-Touch Workflow Automation',
+  'Applied AI Agents & LLM Integration',
+  'Full Platform Architecture',
+];
+---
+<div id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+  <!-- Left Column: Brand & Direct Contact Channels -->
+  <div class="lg:col-span-5 space-y-6">
+    <div class="flex items-center gap-4">
+      <div class="w-14 h-14 rounded-2xl bg-white p-1.5 shrink-0 shadow-lg overflow-hidden">
+        <img
+          src="/assets/brand/enkho-logo.jpg"
+          alt="ENKHO Innovations official emblem"
+          class="w-full h-full object-contain"
+        />
+      </div>
+      <div>
+        <div class="font-mono text-xs tracking-[0.22em] uppercase text-cyan-400">
+          ENKHO INNOVATIONS
+        </div>
+        <div class="text-sm text-slate-300 mt-0.5">
+          Automating Today. Innovating Tomorrow.
+        </div>
+      </div>
+    </div>
+
+    <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+      Start a project enquiry.
+    </h2>
+    <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed">
+      Tell us what you are building or automating. We reply within one business day with a concrete technical scope, timeline, and architecture plan.
+    </p>
+
+    <!-- Direct Email Copy Card -->
+    <div class="rounded-2xl bg-slate-950/75 border border-slate-800/85 p-4 sm:p-5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Direct Desk</div>
+        <a
+          href="mailto:innovate@enkho.example.com"
+          class="text-sm font-mono text-slate-100 hover:text-cyan-400 transition-colors [overflow-wrap:anywhere]"
+        >
+          innovate@enkho.example.com
+        </a>
+      </div>
+      <button
+        id="copy-email-btn"
+        type="button"
+        class="enkho-pressable js-tactile-btn min-h-11 px-3.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-cyan-300 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+      >
+        <span id="copy-email-label" class="enkho-blur-swap">Copy</span>
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+      <span class="inline-flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        <span>Response &lt; 24h</span>
+      </span>
+      <span>•</span>
+      <span>NDA Ready</span>
+      <span>•</span>
+      <span>Global Remote</span>
+    </div>
+  </div>
+
+  <!-- Right Column: Interactive Enquiry Form -->
+  <div class="lg:col-span-7 rounded-3xl bg-slate-950/80 backdrop-blur-md border border-slate-800/85 p-6 sm:p-8 shadow-[0_24px_70px_rgba(2,8,23,0.7)]">
+    <form id="enkho-enquiry-form" novalidate class="space-y-6">
+      <input
+        id="enquiry-discipline"
+        type="hidden"
+        name="discipline"
+        value={disciplines[0]}
+      />
+
+      <!-- Discipline Pills -->
+      <div class="space-y-2.5">
+        <span class="block font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">
+          01 // Select Focus Area
+        </span>
+        <div class="flex flex-wrap gap-2">
+          {disciplines.map((item, idx) => (
+            <button
+              type="button"
+              data-enquiry-pill={item}
+              data-active={idx === 0 ? 'true' : 'false'}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="enkho-pressable js-tactile-btn min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 data-[active=true]:bg-cyan-400 data-[active=true]:text-slate-950 data-[active=true]:border-cyan-400 data-[active=true]:font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Inputs (16px on mobile to prevent iOS Safari zoom on focus) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <label for="enquiry-name" class="block font-mono text-[11px] uppercase tracking-wider text-slate-300">
+            Full Name <span class="text-cyan-400">*</span>
+          </label>
+          <input
+            id="enquiry-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Amara Nkosi"
+            class="w-full min-h-11 px-3.5 rounded-xl bg-slate-900/90 border border-slate-800 focus:border-cyan-400 focus:outline-none text-base sm:text-sm text-slate-100 placeholder:text-slate-500 transition-colors"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="enquiry-email" class="block font-mono text-[11px] uppercase tracking-wider text-slate-300">
+            Work Email <span class="text-cyan-400">*</span>
+          </label>
+          <input
+            id="enquiry-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="amara@company.com"
+            class="w-full min-h-11 px-3.5 rounded-xl bg-slate-900/90 border border-slate-800 focus:border-cyan-400 focus:outline-none text-base sm:text-sm text-slate-100 placeholder:text-slate-500 transition-colors"
+          />
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="enquiry-company" class="block font-mono text-[11px] uppercase tracking-wider text-slate-300">
+          Company / Organization <span class="text-slate-500">(Optional)</span>
+        </label>
+        <input
+          id="enquiry-company"
+          name="company"
+          type="text"
+          autocomplete="organization"
+          placeholder="Northwind Holdings"
+          class="w-full min-h-11 px-3.5 rounded-xl bg-slate-900/90 border border-slate-800 focus:border-cyan-400 focus:outline-none text-base sm:text-sm text-slate-100 placeholder:text-slate-500 transition-colors"
+        />
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="enquiry-message" class="block font-mono text-[11px] uppercase tracking-wider text-slate-300">
+          Project Scope &amp; Goals <span class="text-cyan-400">*</span>
+        </label>
+        <textarea
+          id="enquiry-message"
+          name="message"
+          rows="4"
+          required
+          placeholder="Describe your workflow bottleneck, web flagship, or AI agent requirements…"
+          class="w-full p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 focus:border-cyan-400 focus:outline-none text-base sm:text-sm text-slate-100 placeholder:text-slate-500 resize-y transition-colors"
+        ></textarea>
+      </div>
+
+      <p
+        id="enquiry-error-msg"
+        role="alert"
+        hidden
+        class="text-xs font-mono text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3.5 py-2.5"
+      ></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+        <span class="text-xs text-slate-400">
+          Or email <span class="font-mono text-slate-300">innovate@enkho.example.com</span> directly.
+        </span>
+
+        <button
+          type="submit"
+          class="enkho-pressable js-tactile-btn js-magnetic min-h-12 px-7 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm inline-flex items-center gap-2.5 cursor-pointer shadow-[0_0_28px_rgba(198,255,46,0.28)] focus-visible:outline-2 focus-visible:outline-cyan-400"
+        >
+          <span>Send Enquiry</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Instant Confirmation Panel -->
+    <div
+      id="enquiry-success-panel"
+      hidden
+      tabindex="-1"
+      aria-live="polite"
+      class="py-8 space-y-5 focus:outline-none"
+    >
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/40 font-mono text-xs text-cyan-300">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span>BRIEF PREPARED · REF <strong id="enquiry-ref-code" class="tabular-nums">ENK-0000</strong></span>
+      </div>
+
+      <h3 class="text-2xl font-bold text-white">Your enquiry is ready to dispatch.</h3>
+      <p class="text-sm text-slate-300 leading-relaxed max-w-lg">
+        Click below to send your structured brief directly from your email client, or reset to edit your details.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          id="enquiry-mailto-link"
+          href="mailto:innovate@enkho.example.com"
+          class="enkho-pressable js-tactile-btn min-h-12 px-6 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm inline-flex items-center gap-2"
+        >
+          <span>Open in Email Client</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          id="enquiry-reset-btn"
+          type="button"
+          class="enkho-pressable js-tactile-btn min-h-12 px-5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono uppercase tracking-wider text-slate-200 cursor-pointer"
+        >
+          New Enquiry
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
