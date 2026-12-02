@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import CrosshairGrid from '../components/CrosshairGrid.astro';
 import ServicesGrid from '../components/ServicesGrid.astro';
+import SplineScrollSection from '../components/SplineScrollSection.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TelemetryRegistry from '../components/TelemetryRegistry.astro';
 import CaseStudyDrawer from '../components/CaseStudyDrawer.astro';
@@ -146,8 +147,11 @@ import CommandPalette from '../components/CommandPalette.astro';
         <ServicesGrid />
       </CrosshairGrid>
 
-      <!-- 02 // FLAGSHIP SYSTEMS (DOM-Synced WebGL Planes) -->
-      <CrosshairGrid id="systems" sectionCode="02" sectionLabel="Flagship Autonomous Systems">
+      <!-- 02 // INTERACTIVE SPLINE SCROLL STAGE -->
+      <SplineScrollSection />
+
+      <!-- 03 // FLAGSHIP SYSTEMS (DOM-Synced WebGL Planes) -->
+      <CrosshairGrid id="systems" sectionCode="03" sectionLabel="Flagship Autonomous Systems">
         <div class="max-w-3xl mb-12 space-y-3">
           <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
             Engineered to think at wire speed.
@@ -380,11 +384,13 @@ import CommandPalette from '../components/CommandPalette.astro';
       import { App } from '../core/App';
       import { BreakUIManager } from '../core/BreakUIManager';
       import { initTextFx } from '../core/TextFx';
+      import { SplineScrollScene } from '../core/SplineScrollScene';
 
       window.addEventListener('DOMContentLoaded', () => {
         new App();
         new BreakUIManager();
         initTextFx();
+        new SplineScrollScene();
       });
     </script>
   </body>
