@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import CrosshairGrid from '../components/CrosshairGrid.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TelemetryRegistry from '../components/TelemetryRegistry.astro';
 import CaseStudyDrawer from '../components/CaseStudyDrawer.astro';
@@ -140,8 +141,13 @@ import CommandPalette from '../components/CommandPalette.astro';
         </div>
       </section>
 
-      <!-- 01 // FLAGSHIP SYSTEMS (DOM-Synced WebGL Planes) -->
-      <CrosshairGrid id="systems" sectionCode="01" sectionLabel="Flagship Autonomous Systems">
+      <!-- 01 // SERVICES -->
+      <CrosshairGrid id="services" sectionCode="01" sectionLabel="What We Do">
+        <ServicesGrid />
+      </CrosshairGrid>
+
+      <!-- 02 // FLAGSHIP SYSTEMS (DOM-Synced WebGL Planes) -->
+      <CrosshairGrid id="systems" sectionCode="02" sectionLabel="Flagship Autonomous Systems">
         <div class="max-w-3xl mb-12 space-y-3">
           <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
             Engineered to think at wire speed.
@@ -192,7 +198,7 @@ import CommandPalette from '../components/CommandPalette.astro';
       </CrosshairGrid>
 
       <!-- 02 // ARCHITECTURE PILLARS (Duplicated Clip-Path Tabs for Seamless Color Transitions) -->
-      <CrosshairGrid id="architecture" sectionCode="02" sectionLabel="Tactile Engineering & Architecture">
+      <CrosshairGrid id="architecture" sectionCode="03" sectionLabel="Tactile Engineering & Architecture">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5 space-y-4">
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -297,7 +303,7 @@ import CommandPalette from '../components/CommandPalette.astro';
       </CrosshairGrid>
 
       <!-- 03 // LIVE AUTONOMOUS TELEMETRY REGISTRY (Stress-tested & Virtualized) -->
-      <CrosshairGrid id="telemetry" sectionCode="03" sectionLabel="Live Autonomous Fleet Registry">
+      <CrosshairGrid id="telemetry" sectionCode="04" sectionLabel="Live Autonomous Fleet Registry">
         <div class="max-w-3xl mb-10 space-y-3">
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Production-hardened operator & enclave telemetry.
@@ -311,7 +317,7 @@ import CommandPalette from '../components/CommandPalette.astro';
       </CrosshairGrid>
 
       <!-- 04 // GENESIS BRAND FOOTER -->
-      <CrosshairGrid id="genesis" sectionCode="04" sectionLabel="Initiate Autonomous Transformation">
+      <CrosshairGrid id="genesis" sectionCode="05" sectionLabel="Initiate Autonomous Transformation">
         <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-sky-950/35 to-slate-950 border border-cyan-500/25 p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
           <div class="space-y-5 max-w-2xl">
             <div class="flex items-center gap-4">

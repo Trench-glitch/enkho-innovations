@@ -1,0 +1,69 @@
+---
+const services = [
+  {
+    code: '01 / Edge-Native',
+    title: ['Websites &', 'Web Apps'],
+    blurb:
+      'High-converting marketing flagships, bespoke client portals, and founder MVPs built for sub-second speed, accessibility, and zero bloat.',
+    points: [
+      'Bespoke full-stack web applications',
+      'Interactive WebGL & conversion design',
+      'Serverless APIs & real-time dashboards',
+    ],
+  },
+  {
+    code: '02 / Zero-Touch Ops',
+    title: ['Workflow', 'Automation'],
+    blurb:
+      'Eliminate manual copy-pasting and operational bottlenecks. We wire your CRM, billing, email, and databases into self-healing pipelines.',
+    points: [
+      'Event-driven webhook & API orchestration',
+      'Automated lead routing, quoting & invoicing',
+      'Audit logs, retries & instant anomaly alerts',
+    ],
+  },
+  {
+    code: '03 / Applied AI',
+    title: ['AI Agents &', 'LLM Integration'],
+    blurb:
+      'Production AI assistants that triage enquiries, extract structured data from documents, and execute verified tool calls grounded in your data.',
+    points: [
+      'RAG & tool-using autonomous agents',
+      'Automated inbox, support & document triage',
+      'Strict guardrails, evaluation & cost controls',
+    ],
+  },
+];
+---
+<div class="max-w-3xl mb-12 space-y-3">
+  <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+    Editorial restraint meets autonomous scale.
+  </h2>
+  <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed">
+    Three focused disciplines crafted for founders and operations leads who want software that feels effortless on the surface and rock-solid underneath.
+  </p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+  {services.map((s, i) => (
+    <article
+      class="js-reveal enkho-card-hover relative flex flex-col gap-6 rounded-2xl bg-slate-950/75 backdrop-blur-md border border-slate-800/80 p-6 sm:p-7"
+      style={`transition-delay: ${i * 60}ms`}
+    >
+      <span aria-hidden="true" class="absolute top-3 right-4 font-mono text-xs text-cyan-400/60 select-none">++</span>
+      <p class="font-mono text-xs tracking-[0.18em] uppercase text-cyan-400">{s.code}</p>
+      <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50 leading-tight">
+        {s.title.map((line) => <span class="block">{line}</span>)}
+      </h3>
+      <p class="text-sm text-slate-300/90 leading-relaxed">{s.blurb}</p>
+      <ul class="mt-auto pt-5 border-t border-slate-800/75 space-y-2.5">
+        {s.points.map((p) => (
+          <li class="flex items-start gap-3 text-sm text-slate-200 leading-relaxed">
+            <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+            <span class="min-w-0">{p}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</div>
