@@ -291,6 +291,28 @@ html[data-app-ready="true"] .enkho-stagger-4 { transition-delay: 150ms; }
   font-variant-numeric: tabular-nums;
 }
 
+/* Flagship Video Cards Grid <-> List FLIP Layout (Anime.js createLayout) */
+.cards.list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cards.list .js-project-card {
+  grid-column: span 1 / span 1;
+}
+
+@media (min-width: 768px) {
+  .cards.list .js-project-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .cards.list .js-project-card .js-webgl-plane {
+    width: 340px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
 /* Reduced Motion: Preserve comprehension fades & color feedback; eliminate spatial movement */
 @media (prefers-reduced-motion: reduce) {
   html {

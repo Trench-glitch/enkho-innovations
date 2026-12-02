@@ -1,4 +1,4 @@
-import { animate, scrambleText, splitText, stagger } from 'animejs';
+import { animate, createLayout, scrambleText, splitText, stagger } from 'animejs';
 
 /**
  * Rare, first-view editorial text reveals (marketing tier — each element plays once).
@@ -83,4 +83,40 @@ export function initTextFx(): void {
   );
 
   jobs.forEach((_, el) => io.observe(el));
+}
+
+/**
+ * Morphs the 3 Flagship Video Cards between Grid and List layout via Anime.js `createLayout`.
+ * Respects `prefers-reduced-motion` by toggling `.list` instantaneously without FLIP motion.
+ */
+export function initCardsLayout(): void {
+  const toggleBtn = document.getElementById('systems-layout-toggle');
+  const labelEl = document.getElementById('systems-layout-label');
+  const cardsEl = document.querySelector<HTMLElement>('.cards');
+  if (!toggleBtn || !cardsEl) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const layout = createLayout('.cards', {
+    duration: 900,
+    ease: 'inOut(5)',
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    const applyToggle = (root: HTMLElement) => {
+      const isList = root.classList.toggle('list');
+      toggleBtn.setAttribute('aria-pressed', String(isList));
+      if (labelEl) {
+        labelEl.textContent = isList ? 'Grid View' : 'List View';
+      }
+    };
+
+    if (reducedMotion.matches) {
+      applyToggle(cardsEl);
+      return;
+    }
+
+    layout.update(({ root }) => {
+      applyToggle(root as HTMLElement);
+    });
+  });
 }

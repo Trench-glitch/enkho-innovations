@@ -152,16 +152,28 @@ import CommandPalette from '../components/CommandPalette.astro';
 
       <!-- 03 // FLAGSHIP SYSTEMS (DOM-Synced WebGL Planes) -->
       <CrosshairGrid id="systems" sectionCode="03" sectionLabel="Flagship Autonomous Systems">
-        <div class="max-w-3xl mb-12 space-y-3">
-          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-            Engineered to think at wire speed.
-          </h2>
-          <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed">
-            Each showcase card synchronizes directly with our WebGL2 vertex-distortion layer—reacting to scroll velocity and pointer momentum while maintaining full keyboard and screen-reader accessibility.
-          </p>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div class="max-w-3xl space-y-3">
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              Engineered to think at wire speed.
+            </h2>
+            <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed">
+              Each showcase card synchronizes directly with our WebGL2 vertex-distortion layer—reacting to scroll velocity and pointer momentum while maintaining full keyboard and screen-reader accessibility.
+            </p>
+          </div>
+
+          <button
+            id="systems-layout-toggle"
+            type="button"
+            aria-pressed="false"
+            class="enkho-pressable js-tactile-btn min-h-11 px-4 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 text-xs font-mono uppercase tracking-wider text-slate-200 inline-flex items-center gap-2 shrink-0 self-start sm:self-end cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            <span id="systems-layout-label">List View</span>
+          </button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <div class="cards grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           <ProjectCard
             slug="neural-telemetry"
             indexCode="SYS // 01"
@@ -383,13 +395,14 @@ import CommandPalette from '../components/CommandPalette.astro';
     <script>
       import { App } from '../core/App';
       import { BreakUIManager } from '../core/BreakUIManager';
-      import { initTextFx } from '../core/TextFx';
+      import { initTextFx, initCardsLayout } from '../core/TextFx';
       import { SplineScrollScene } from '../core/SplineScrollScene';
 
       window.addEventListener('DOMContentLoaded', () => {
         new App();
         new BreakUIManager();
         initTextFx();
+        initCardsLayout();
         new SplineScrollScene();
       });
     </script>
